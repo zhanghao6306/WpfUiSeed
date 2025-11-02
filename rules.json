@@ -1,0 +1,5 @@
+{
+  "mvvm": "No business logic in code-behind; use ICommand and ViewModel properties.",
+  "binding": "No binding errors allowed; fix DataContext, property names, and converters.",
+  "style": "Prefer ObservableCollection and INotifyPropertyChanged for live updates."
+}

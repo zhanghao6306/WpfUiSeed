@@ -1,0 +1,8 @@
+{
+  "profiles": {
+    "WpfUiSeed": {
+      "commandName": "Project",
+      "dotnetRunMessages": true
+    }
+  }
+}
