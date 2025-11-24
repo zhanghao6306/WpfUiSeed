@@ -57,6 +57,26 @@ namespace WpfUiSeed.ViewModels
             };
             _viewSource.View.CurrentChanged += (_, __) => OnPropertyChanged(nameof(Stats));
 
+            // 订阅任务属性改变事件，以便更新统计信息
+            Items.CollectionChanged += (_, e) =>
+            {
+                if (e.NewItems != null)
+                {
+                    foreach (TaskItem item in e.NewItems)
+                    {
+                        item.PropertyChanged += TaskItem_PropertyChanged;
+                    }
+                }
+                if (e.OldItems != null)
+                {
+                    foreach (TaskItem item in e.OldItems)
+                    {
+                        item.PropertyChanged -= TaskItem_PropertyChanged;
+                    }
+                }
+                OnPropertyChanged(nameof(Stats));
+            };
+
             AddCommand = new RelayCommand(_ =>
             {
                 var title = (NewTitle ?? string.Empty).Trim();
@@ -84,6 +104,14 @@ namespace WpfUiSeed.ViewModels
                     Filter = f;
                 }
             });
+        }
+
+        private void TaskItem_PropertyChanged(object? sender, PropertyChangedEventArgs e)
+        {
+            if (e.PropertyName == nameof(TaskItem.IsCompleted))
+            {
+                OnPropertyChanged(nameof(Stats));
+            }
         }
 
         public event PropertyChangedEventHandler? PropertyChanged;
